@@ -32,3 +32,9 @@
 Godot 4.5.1 打开 `timber_builder/godot/project.godot`。浏览器构建方法见 `timber_builder/README.md`。仓库只保存源码与必要源资产，省略引擎缓存、临时下载和可重建的 Web 导出二进制。
 
 研究依据、真实性边界与测试记录分别在各项目 `docs/`。木塔模型、GLB 与原创程序材质均随源码保存；参考影像只用于研究，许可在旧项目 SOURCES 中。
+
+## 合榫八方：Three.js 轻量策略版（开发中）
+
+2026-12-04 接续 Antigravity 的方案一，保存至 [hesun_bafang/](hesun_bafang/)。已有设计稿、音频、字体和初步规则/几何/音频模块；主入口与 UI 尚未完成，当前不能构建或游玩。原有 Godot 原型保持独立。
+
+继续开发前请阅读 [项目交接记录](hesun_bafang/docs/HANDOFF_2026-12-04.md)，其中区分原型旧验收、本轮规则检查与尚未验证的内容。

@@ -1,0 +1,18 @@
+{
+  "name": "hesun-bafang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "合榫八方 · 应县木塔榫卯策略营造轻量小游戏",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
