@@ -1,0 +1,24 @@
+{
+  "checks_passed": 18,
+  "checks": [
+    "GET / serves index",
+    "gzip body is valid",
+    "wasm MIME retained",
+    "gzip content length",
+    "gzip encoding and vary",
+    "HEAD gzip matches GET headers",
+    "gzip q=0 respected",
+    "identity serves original",
+    "missing gzip uses original",
+    "JavaScript MIME retained",
+    "PCK MIME binary",
+    "blocked /../private.txt",
+    "blocked /%2e%2e/private.txt",
+    "blocked /escape.txt",
+    "blocked /linked/",
+    "blocked /.hidden",
+    "missing file 404",
+    "occupied port selects free localhost port"
+  ],
+  "scope": "Local HTTP behavior only; no browser rendering or game FPS tested."
+}

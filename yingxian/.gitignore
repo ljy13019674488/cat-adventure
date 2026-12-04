@@ -1,0 +1,11 @@
+.godot/
+__pycache__/
+.DS_Store
+*.blend1
+*.pyc
+*.gz
+*.log
+web/index.html
+web/index.js
+web/*.wasm
+web/*.pck

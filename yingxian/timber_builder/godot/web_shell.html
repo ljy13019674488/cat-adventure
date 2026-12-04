@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111d19">
+  <title>应县木塔 · 营造积木</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111d19;color:#e7e4d8;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    #canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}#canvas:focus{outline:none}
+    #gate{position:fixed;inset:0;display:grid;grid-template-columns:minmax(320px,0.85fr) 1.15fr;align-items:center;background:#111d19;z-index:3}
+    #gate[hidden]{display:none}.intro{padding:clamp(28px,6vw,100px);max-width:650px}.eyebrow{color:#bda477;font-size:12px;letter-spacing:.2em;margin-bottom:30px}
+    h1{font-family:serif;font-size:clamp(44px,5vw,76px);font-weight:500;letter-spacing:.12em;line-height:1.25;margin:0 0 12px}.subtitle{font-size:20px;letter-spacing:.2em;color:#c6b997;margin:0 0 38px}
+    .copy{font-size:16px;line-height:1.95;color:#a8b4aa;max-width:390px}.cover{height:100vh;overflow:hidden;position:relative;background:#88928e}.cover img{height:100%;width:100%;object-fit:cover;object-position:50% 48%;filter:brightness(.78)}
+    .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111d19 0%,transparent 38%),linear-gradient(0deg,rgba(17,29,25,.4),transparent 40%)}
+    button{font:inherit;cursor:pointer;border:1px solid #b8a173;border-radius:3px;background:#c2ad80;color:#15231b;padding:15px 30px;letter-spacing:.08em;margin-top:24px;transition:background .15s}button:hover{background:#d2bd91}button:focus-visible{outline:2px solid #f6e0ac;outline-offset:5px}button:disabled{cursor:wait;opacity:.6}
+    .keys{margin-top:26px;font-size:12px;line-height:1.9;color:#8e9e92}.keys b{font-weight:500;color:#c6cbbb}progress{display:block;width:100%;height:5px;margin:24px 0 12px;accent-color:#c2ad80}#loading[hidden]{display:none}#status{font-size:13px;line-height:1.65;color:#c2cbbf;white-space:pre-line}.note{margin-top:32px;font-size:11px;color:#7f8e82;line-height:1.8}
+    @media(max-width:760px){#gate{grid-template-columns:1fr}.cover{position:absolute;inset:0;height:100%;opacity:.23}.cover:after{background:linear-gradient(90deg,#111d19aa,#111d19aa)}.intro{z-index:1;padding:32px}h1{font-size:48px}.subtitle{margin-bottom:25px}.copy{max-width:340px}}
+  </style>
+  $GODOT_HEAD_INCLUDE
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="应县木塔三维拼装游戏">浏览器需要支持 WebGL 2 和 WebAssembly。</canvas>
+  <section id="gate" aria-label="开始营造">
+    <div class="intro">
+      <div class="eyebrow">YINGXIAN · TIMBER ATELIER</div>
+      <h1>应县木塔</h1><p class="subtitle">营造积木</p>
+      <p class="copy">先立柱，再联枋；层层铺作，托起檐影。<br>亲手拖拽与转向，沿着连接关系<br>把散开的木构拼成一座塔。</p>
+      <button id="start" type="button">开始营造&nbsp; ↗</button>
+      <div id="loading" hidden><progress id="progress"></progress><div id="status" role="status" aria-live="polite">正在加载场景…</div></div>
+      <div class="keys"><b>左键拖出</b> 构件　<b>Q / E</b> 旋转 45°<br><b>右键拖动</b> 环绕　<b>滚轮</b> 缩放　<b>Z</b> 撤销</div>
+      <p class="note">营造积木原型 · 电脑浏览器与键鼠<br>聚焦柱网、铺作、屋盖与层间连接。<br>模块为教学组合件，非实际施工与精确榫卯复原。</p>
+    </div>
+    <div class="cover" aria-hidden="true"><img src="cover.png" alt=""></div>
+  </section>
+  <script src="$GODOT_URL"></script>
+  <script>
+  (()=>{
+    const gate=document.getElementById('gate'), button=document.getElementById('start'), status=document.getElementById('status'), loading=document.getElementById('loading'), progress=document.getElementById('progress'), canvas=document.getElementById('canvas');
+    let started=false;
+    function fail(message){gate.hidden=false;loading.hidden=false;progress.hidden=true;status.textContent=message;button.disabled=false;button.textContent='重新加载';button.onclick=()=>location.reload();document.body.dataset.loadError=message;}
+    if(location.protocol==='file:'){button.disabled=true;loading.hidden=false;progress.hidden=true;status.textContent='请用“打开网页版”启动器打开，或通过本地 HTTP 服务访问。浏览器不能从 file:// 直接加载游戏数据。';return;}
+    if(typeof Engine==='undefined'){fail('引擎文件加载失败。请确认 index.js、index.wasm、index.pck 与本页面放在同一目录。');return;}
+    const missing=Engine.getMissingFeatures({threads:false});
+    if(missing.length){fail('浏览器缺少必要功能：'+missing.join('、')+'。请使用支持 WebGL 2 的桌面浏览器。');return;}
+    const engine=new Engine($GODOT_CONFIG);
+    button.onclick=async()=>{
+      if(started)return;started=true;button.disabled=true;button.textContent='正在加载…';loading.hidden=false;
+      try{
+        await engine.startGame({canvas,canvasResizePolicy:2,focusCanvas:true,onProgress:(current,total)=>{if(total>0){progress.max=total;progress.value=current;status.textContent='加载场景 '+Math.min(100,Math.round(current/total*100))+'%';}else{progress.removeAttribute('value');status.textContent='正在准备木塔场景…';}}});
+        gate.hidden=true;canvas.focus();document.body.dataset.engineStarted='true';
+      }catch(error){fail('启动失败：'+(error.message||String(error)));}
+    };
+    canvas.addEventListener('contextmenu',event=>event.preventDefault());
+    window.addEventListener('unhandledrejection',event=>{console.error(event.reason);if(!gate.hidden)fail('加载失败：'+String(event.reason));});
+  })();
+  </script>
+</body>
+</html>

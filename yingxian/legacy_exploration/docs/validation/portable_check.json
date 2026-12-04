@@ -1,0 +1,9 @@
+{
+  "fresh_directory_without_cache": true,
+  "fresh_import_exit_code": 0,
+  "scene_validation": "PASS",
+  "stairs_validation": "PASS",
+  "glb_sha256": "108e613bcd8287f7f3e5c8152e168895933de7fcd8a8d2fa26056ef50008f651",
+  "glb_matches_extracted_package": true,
+  "embedded_textures_match_imported_pngs": 8
+}

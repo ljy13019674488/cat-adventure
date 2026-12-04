@@ -1,0 +1,52 @@
+{
+  "nominal_height_m": 67.31,
+  "clear_floor_z": [
+    4.4,
+    19.8,
+    30.6,
+    40.4,
+    49.6
+  ],
+  "dark_floor_z": [
+    17.9,
+    28.8,
+    38.6,
+    47.8
+  ],
+  "outer_column_head_face_widths_m": [
+    9.553,
+    9.148,
+    8.8,
+    8.439,
+    8.004
+  ],
+  "outer_column_apothems_m": [
+    11.531491080675089,
+    11.042612834294536,
+    10.622539674441619,
+    10.186774126433274,
+    9.661682676617126
+  ],
+  "inner_apothems_approx_m": [
+    6.05,
+    5.8,
+    5.55,
+    5.3,
+    5.05
+  ],
+  "eaves_z_approx": [
+    15.7,
+    26.1,
+    36.7,
+    46.4,
+    55.9
+  ],
+  "eaves_apothems_approx": [
+    15.6,
+    14.6,
+    13.8,
+    13.0,
+    12.3
+  ],
+  "note": "Face widths are sourced; vertical placement, roof curvature and stairs are visual approximations."
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable/Godot_v4.5.1-stable_export_templates.tpz",
+  "entry": "templates/web_nothreads_release.zip",
+  "crc_verified": true,
+  "bytes": 9436583
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03",
+  "browser": "ChatGPT in-app browser",
+  "canvas_pixels": [
+    1920,
+    1080
+  ],
+  "css_pixels": [
+    1920,
+    1080
+  ],
+  "logical_viewport": [
+    1600,
+    900
+  ],
+  "observed_fps": [
+    60,
+    59,
+    61,
+    60,
+    60
+  ],
+  "model_loaded": true,
+  "bundled_font_loaded": true,
+  "ready": true,
+  "floors": 5,
+  "observations": 4,
+  "tested_views": [
+    "orbit",
+    "ming2",
+    "an2",
+    "ming5"
+  ],
+  "walk_input_before": [
+    0,
+    19.7850017547607,
+    8.19999980926514
+  ],
+  "walk_input_after": [
+    0,
+    19.7927551269531,
+    8.19499969482422
+  ],
+  "drag_rotation_before": [
+    -0.0714320242404938,
+    -1.10714876651764,
+    0
+  ],
+  "drag_rotation_after": [
+    -0.144765362143517,
+    -1.30881547927856,
+    0
+  ],
+  "sound_preview_enabled": true,
+  "structure_toggle_verified": true,
+  "errors_after_final_reload": [],
+  "limitations": [
+    "Short interactive performance observation, not a cross-device benchmark.",
+    "Movement key taps verified coordinate response; full staircase traversal is covered separately by Godot headless tests.",
+    "Audio trigger/animation checked; subjective listening and mobile touch controls not tested."
+  ]
+}
